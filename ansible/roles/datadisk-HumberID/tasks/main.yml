@@ -1,0 +1,52 @@
+---
+- name: Create partition 1
+  community.general.parted:
+    device: "{{ data_disk_device }}"
+    number: 1
+    state: present
+    part_start: "1MiB"
+    part_end: "4GiB"
+
+- name: Create partition 2
+  community.general.parted:
+    device: "{{ data_disk_device }}"
+    number: 2
+    state: present
+    part_start: "4GiB"
+    part_end: "9GiB"
+
+- name: Create XFS filesystem on partition 1
+  community.general.filesystem:
+    fstype: xfs
+    dev: "{{ data_disk_device }}1"
+
+- name: Create EXT4 filesystem on partition 2
+  community.general.filesystem:
+    fstype: ext4
+    dev: "{{ data_disk_device }}2"
+
+- name: Create /part1 mount point
+  ansible.builtin.file:
+    path: /part1
+    state: directory
+    mode: "0755"
+
+- name: Create /part2 mount point
+  ansible.builtin.file:
+    path: /part2
+    state: directory
+    mode: "0755"
+
+- name: Mount XFS partition on /part1
+  ansible.posix.mount:
+    path: /part1
+    src: "{{ data_disk_device }}1"
+    fstype: xfs
+    state: mounted
+
+- name: Mount EXT4 partition on /part2
+  ansible.posix.mount:
+    path: /part2
+    src: "{{ data_disk_device }}2"
+    fstype: ext4
+    state: mounted

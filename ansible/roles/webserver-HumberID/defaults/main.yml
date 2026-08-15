@@ -1,0 +1,8 @@
+---
+webserver_document_root: /var/www/html
+webserver_index_file: "{{ webserver_document_root }}/index.html"
+
+webserver_page_map:
+  8292-linux1: vm1.html
+  8292-linux2: vm2.html
+  8292-linux3: vm3.html

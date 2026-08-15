@@ -1,5 +1,5 @@
 variable "location" {
-  default = "East US"
+  default = "East US 2"
 }
 
 variable "resource_group_name" {
@@ -43,7 +43,7 @@ variable "linux_vm_names" {
 }
 
 variable "vm_size" {
-  default = "Standard_DS1_v2"
+  default = "Standard_D2s_v3"
 }
 
 variable "admin_username" {

@@ -1,0 +1,28 @@
+---
+- name: Install Apache web server
+  ansible.builtin.package:
+    name: apache2
+    state: present
+
+- name: Ensure Apache is enabled and started
+  ansible.builtin.service:
+    name: apache2
+    enabled: true
+    state: started
+
+- name: Create VM-specific HTML file on automation server
+  ansible.builtin.copy:
+    content: |
+      {{ ansible_fqdn }}
+    dest: "{{ playbook_dir }}/{{ webserver_page_map[inventory_hostname] }}"
+    mode: "0644"
+  delegate_to: localhost
+  become: false
+
+- name: Copy VM-specific HTML file to web server
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/{{ webserver_page_map[inventory_hostname] }}"
+    dest: "{{ webserver_index_file }}"
+    owner: root
+    group: root
+    mode: "0444"

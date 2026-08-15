@@ -1,6 +1,6 @@
 resource "null_resource" "linux_provisioner" {
 
-  for_each = azurerm_linux_virtual_machine.linux_vm
+  for_each = toset(var.linux_vm_names)
 
   connection {
     type        = "ssh"

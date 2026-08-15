@@ -1,0 +1,27 @@
+---
+- name: Create cloudadmins group
+  ansible.builtin.group:
+    name: cloudadmins
+    state: present
+
+- name: Create user accounts
+  ansible.builtin.user:
+    name: "{{ item }}"
+    groups:
+      - cloudadmins
+      - wheel
+    append: true
+    generate_ssh_key: true
+    ssh_key_passphrase: ""
+    state: present
+  loop:
+    - user100
+    - user200
+    - user300
+
+- name: Download user100 private SSH key from VM1
+  ansible.builtin.fetch:
+    src: /home/user100/.ssh/id_rsa
+    dest: "./downloaded_keys/user100_id_rsa"
+    flat: true
+  when: inventory_hostname == groups['linux'][0]

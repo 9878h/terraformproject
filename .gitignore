@@ -1,4 +1,15 @@
 .terraform/
 *.tfstate
 *.tfstate.*
+errored.tfstate
+tfplan
 *.tfplan
+
+ansible/downloaded_keys/
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+
+*.tfvars
+!terraform.tfvars.example

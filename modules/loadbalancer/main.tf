@@ -31,17 +31,17 @@ resource "azurerm_lb_backend_address_pool" "backend_pool" {
 resource "azurerm_lb_probe" "http_probe" {
   loadbalancer_id = azurerm_lb.lb.id
 
-  name     = "HTTP-Probe"
-  protocol = "Http"
-  port     = 80
+  name         = "HTTP-Probe"
+  protocol     = "Http"
+  port         = 80
   request_path = "/"
 }
 resource "azurerm_lb_rule" "http_rule" {
-  loadbalancer_id                = azurerm_lb.lb.id
-  name                           = "HTTP-Rule"
-  protocol                       = "Tcp"
-  frontend_port                  = 80
-  backend_port                   = 80
+  loadbalancer_id = azurerm_lb.lb.id
+  name            = "HTTP-Rule"
+  protocol        = "Tcp"
+  frontend_port   = 80
+  backend_port    = 80
 
   frontend_ip_configuration_name = "PublicIPAddress"
 
@@ -53,10 +53,10 @@ resource "azurerm_lb_rule" "http_rule" {
 }
 resource "azurerm_network_interface_backend_address_pool_association" "linux_backend" {
 
-  for_each = var.linux_nic_ids
+  for_each = toset(var.linux_vm_names)
 
-  network_interface_id    = each.value
-  ip_configuration_name   = "internal"
+  network_interface_id  = var.linux_nic_ids["${each.key}-nic"]
+  ip_configuration_name = "internal"
 
   backend_address_pool_id = azurerm_lb_backend_address_pool.backend_pool.id
 }

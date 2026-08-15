@@ -1,7 +1,7 @@
 resource "azurerm_storage_account" "storage" {
-  name                     = var.storage_account_name
-  resource_group_name      = var.resource_group_name
-  location                 = var.location
+  name                = var.storage_account_name
+  resource_group_name = var.resource_group_name
+  location            = var.location
 
   account_tier             = "Standard"
   account_replication_type = "LRS"
@@ -15,7 +15,7 @@ resource "azurerm_log_analytics_workspace" "law" {
   resource_group_name = var.resource_group_name
   sku                 = "PerGB2018"
 
-  retention_in_days   = 30
+  retention_in_days = 30
 
   tags = var.tags
 }

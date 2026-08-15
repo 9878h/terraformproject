@@ -1,0 +1,8 @@
+---
+- name: Add Ansible test block to /etc/profile
+  ansible.builtin.blockinfile:
+    path: /etc/profile
+    block: |
+      #Test block added by Ansible……{{ humber_username }}
+      export TMOUT=1500
+    marker: "# {mark} ANSIBLE TEST BLOCK"

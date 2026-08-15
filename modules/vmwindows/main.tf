@@ -1,7 +1,7 @@
 resource "azurerm_availability_set" "windows_avs" {
-  name                         = "8292-windows-avs"
-  location                     = var.location
-  resource_group_name          = var.resource_group_name
+  name                = "8292-windows-avs"
+  location            = var.location
+  resource_group_name = var.resource_group_name
 
   managed                      = true
   platform_fault_domain_count  = 2
@@ -10,7 +10,7 @@ resource "azurerm_availability_set" "windows_avs" {
   tags = var.tags
 }
 resource "azurerm_public_ip" "windows_pip" {
-  count = var.windows_vm_count
+  count               = var.windows_vm_count
   name                = "${var.vm_name}-${count.index + 1}-pip"
   location            = var.location
   resource_group_name = var.resource_group_name
@@ -51,8 +51,8 @@ resource "azurerm_windows_virtual_machine" "windows_vm" {
   admin_password = var.admin_password
 
   network_interface_ids = [
-  azurerm_network_interface.windows_nic[count.index].id
-]
+    azurerm_network_interface.windows_nic[count.index].id
+  ]
   os_disk {
     caching              = "ReadWrite"
     storage_account_type = "Standard_LRS"
@@ -66,7 +66,7 @@ resource "azurerm_windows_virtual_machine" "windows_vm" {
   }
 
   boot_diagnostics {
-     storage_account_uri = var.storage_account_blob_endpoint
+    storage_account_uri = var.storage_account_blob_endpoint
   }
 
   tags = var.tags

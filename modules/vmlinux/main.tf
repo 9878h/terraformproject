@@ -72,27 +72,26 @@ resource "azurerm_linux_virtual_machine" "linux_vm" {
   }
 
   source_image_reference {
-    publisher = "OpenLogic"
-    offer     = "CentOS"
-    sku       = "8_5"
+    publisher = "Canonical"
+    offer     = "0001-com-ubuntu-server-jammy"
+    sku       = "22_04-lts-gen2"
     version   = "latest"
   }
 
   boot_diagnostics {
-  storage_account_uri = var.storage_account_blob_endpoint
-}
+    storage_account_uri = var.storage_account_blob_endpoint
+  }
 
   tags = var.tags
 }
 resource "azurerm_virtual_machine_extension" "network_watcher" {
 
-  for_each = azurerm_linux_virtual_machine.linux_vm
-
+  for_each             = toset(var.linux_vm_names)
   name                 = "NetworkWatcherAgentLinux"
-  virtual_machine_id   = each.value.id
+  virtual_machine_id   = azurerm_linux_virtual_machine.linux_vm[each.key].id
   publisher            = "Microsoft.Azure.NetworkWatcher"
   type                 = "NetworkWatcherAgentLinux"
-  type_handler_version = "1.0"
+  type_handler_version = "1.4"
 
   settings = <<SETTINGS
 {}
@@ -100,13 +99,13 @@ SETTINGS
 }
 resource "azurerm_virtual_machine_extension" "azure_monitor" {
 
-  for_each = azurerm_linux_virtual_machine.linux_vm
+  for_each = toset(var.linux_vm_names)
 
   name                 = "AzureMonitorLinuxAgent"
-  virtual_machine_id   = each.value.id
+  virtual_machine_id   = azurerm_linux_virtual_machine.linux_vm[each.key].id
   publisher            = "Microsoft.Azure.Monitor"
   type                 = "AzureMonitorLinuxAgent"
-  type_handler_version = "1.0"
+  type_handler_version = "1.43"
 
   settings = <<SETTINGS
 {}

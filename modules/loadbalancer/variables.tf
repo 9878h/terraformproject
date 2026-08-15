@@ -20,3 +20,6 @@ variable "tags" {
 variable "linux_nic_ids" {
   type = map(string)
 }
+variable "linux_vm_names" {
+  type = set(string)
+}

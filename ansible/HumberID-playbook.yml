@@ -1,0 +1,10 @@
+---
+- name: Configure all Linux servers
+  hosts: linux
+  become: true
+
+  roles:
+    - profile-HumberID
+    - user-HumberID
+    - datadisk-HumberID
+    - webserver-HumberID

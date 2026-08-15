@@ -17,3 +17,6 @@ variable "windows_vm_id" {
 variable "tags" {
   type = map(string)
 }
+variable "linux_vm_names" {
+  type = set(string)
+}
